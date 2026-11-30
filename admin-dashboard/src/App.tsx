@@ -1,5 +1,6 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router"; // NEW: Navigate
 import AppLayout from "./components/layout/AppLayout";
+import NotFoundPage from "./pages/NotFoundPage";
 import OverviewPage from "./pages/OverviewPage";
 import UserDetailPage from "./pages/UserDetailPage";
 import UsersPage from "./pages/UsersPage";
@@ -12,10 +13,15 @@ function App() {
     <Routes>
       <Route element={<AppLayout user={demoUser} onLogout={() => {}} />}>
         <Route index element={<OverviewPage />} />
+        {/* NEW IN DAY 6: a REDIRECT. Navigate sends the visitor elsewhere as soon as it renders.
+            "replace" swaps the current history entry, so Back doesn't bounce them straight to /home again. */}
+        <Route path="home" element={<Navigate to="/" replace />} />
         <Route path="users" element={<UsersPage />} />
-        {/* NEW IN DAY 6: ":userId" is a DYNAMIC segment. It matches /users/1, /users/42, /users/anything.
-            The name after the colon is the key useParams returns. */}
         <Route path="users/:userId" element={<UserDetailPage />} />
+        {/* NEW IN DAY 6: "*" matches ANY URL no other route matched. It is the 404 page.
+            Inside the layout, so the sidebar and top bar stay. Order doesn't matter: React Router
+            always prefers the most specific match. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
