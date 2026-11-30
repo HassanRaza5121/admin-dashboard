@@ -1,75 +1,42 @@
-# React + TypeScript + Vite
+# Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-page admin dashboard built with **React**, **TypeScript**, **React Router** and **Tailwind CSS**.
 
-Currently, two official plugins are available:
+**Live demo:** YOUR-LIVE-LINK
+**Demo login:** admin@example.com / demo1234
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Login with protected routes that return you to the page you wanted
+- Responsive layout: a fixed sidebar on desktop and a slide-out menu on phones
+- Overview with stat cards, a signups chart and recent users
+- User list with search, role and status filters kept in the URL (shareable links)
+- User detail pages from dynamic routes (`/users/:userId`)
+- Settings with nested tab routes (profile, security, notifications)
+- A custom 404 page and redirects
+- Per-page browser tab titles and accessible markup (skip link, labelled inputs, focus styles)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Concepts practiced
 
-## Expanding the ESLint configuration
+- Client-side routing: `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`
+- Layout routes and `Outlet`, including nested layouts
+- `useParams`, `useNavigate`, `useLocation`, `useSearchParams`, `Navigate`
+- Protected routes with a route guard and a safe redirect
+- Custom hooks (`usePageTitle`, `useGoBack`), derived data and type guards
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Note on security
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The login is a front-end demo. Real authentication must be verified on a server.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/HassanRaza5121/react-admin-dashboard.git
+cd react-admin-dashboard
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Author
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Hassan Raza
