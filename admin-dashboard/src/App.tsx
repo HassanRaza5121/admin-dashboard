@@ -1,27 +1,25 @@
-import { useState } from "react";
-import { Link,Route,Routes } from "react-router";
-import HomePage from "./pages/HomePage";
+import { Route, Routes } from "react-router";
+import AppLayout from "./components/layout/AppLayout";
+import OverviewPage from "./pages/OverviewPage";
 import UsersPage from "./pages/UsersPage";
- function App(){
-  const [clicks,setClicks] = useState(0);
-  return(
-    <div className="mx-auto max-w-3xl p-6">
-      <nav className="flex gap-4 border-b border-slate-200 pb-3">
-        <Link to="/" className="font-medium text-indigo-600 hover:underline">Home</Link>
-        <Link to="/users" className="font-medium text-indigo-600 hover:underline">Users</Link>
-      </nav>
-      <button
-      onClick={()=> setClicks((c)=>c+1)}
-      className="mt-4 rounded-lg border border-slate-300 px-3 py-1 text-sm">
-        Clicks:{clicks}
-      </button>
-      <main className="mt-6">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/users" element={<UsersPage />} />
-        </Routes>
-      </main>
-    </div>
+import type { AuthUser } from "./types/auth";
+
+// TEMPORARY: a fixed user until real login exists (Step 9).
+const demoUser: AuthUser = { name: "Hassan Raza", email: "hassan.raza@gmail.com" };
+
+function App() {
+  return (
+    <Routes>
+      {/* NEW IN DAY 6: a LAYOUT ROUTE. It has no path, only an element. Its child routes are
+          drawn inside the layout's <Outlet />, so the sidebar and top bar never reload. */}
+      <Route element={<AppLayout user={demoUser} onLogout={() => {}} />}>
+        {/* "index" means: the child that shows when the URL is exactly the parent's path ("/") */}
+        <Route index element={<OverviewPage />} />
+        {/* Child paths are RELATIVE: "users" under "/" becomes "/users" */}
+        <Route path="users" element={<UsersPage />} />
+      </Route>
+    </Routes>
   );
- }
+}
+
 export default App;
