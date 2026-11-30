@@ -1,6 +1,6 @@
 import type { BadgeTone } from "../components/ui/Badge";
+import { roles, statuses } from "../types/user"; // real imports: the arrays
 import type { Role, Status, User } from "../types/user";
-
 // "2026-06-12" -> "12 Jun 2026". timeZone "UTC" stops the date shifting by timezone.
 export function formatDate(isoDate: string): string {
   return new Date(isoDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -45,4 +45,32 @@ export function getSignupsByMonth(users: User[]): MonthCount[] {
       count,
       label: new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }),
     }));
+}
+
+
+// NEW IN DAY 6: TYPE GUARDS for URL values. A URL can hold ANYTHING (?role=banana), so we must check it.
+// "value is Role" tells TypeScript: when this returns true, treat the value as a Role.
+export function isRole(value: string | null): value is Role {
+  return value !== null && (roles as readonly string[]).includes(value);
+}
+
+export function isStatus(value: string | null): value is Status {
+  return value !== null && (statuses as readonly string[]).includes(value);
+}
+
+export interface UserFilterValues {
+  query: string;
+  role: Role | "all";
+  status: Status | "all";
+}
+
+// DAY 4 RECAP: filtering is a pure util, and the visible list is derived, never stored.
+export function filterUsers(users: User[], filters: UserFilterValues): User[] {
+  const search = filters.query.trim().toLowerCase();
+  return users.filter((user) => {
+    const matchesRole = filters.role === "all" || user.role === filters.role;
+    const matchesStatus = filters.status === "all" || user.status === filters.status;
+    const matchesSearch = search === "" || user.name.toLowerCase().includes(search) || user.email.toLowerCase().includes(search);
+    return matchesRole && matchesStatus && matchesSearch; // keep the user only if ALL match
+  });
 }
