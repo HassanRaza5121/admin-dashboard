@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router"; // NEW IN DAY 6: the "hole" where the matched child page appears
-import Sidebar from "./sidebar"
+import Sidebar from "./Sidebar"
 import Topbar from "./Topbar";
 import type { AuthUser } from "../../types/auth";
 

@@ -1,0 +1,17 @@
+import type { User } from "../types/user";
+
+// Fictional sample data. Later, the same shape could come from a real server.
+export const users: User[] = [
+  { id: "1", name: "Ayesha Noor", email: "ayesha.noor@example.com", role: "admin", status: "active", department: "Engineering", city: "Lahore", joinedAt: "2026-06-12", lastActive: "2026-11-26", bio: "Leads the platform team and reviews access requests." },
+  { id: "2", name: "Bilal Hussain", email: "bilal.hussain@example.com", role: "editor", status: "active", department: "Marketing", city: "Karachi", joinedAt: "2026-07-08", lastActive: "2026-11-25", bio: "Manages campaigns and publishes the weekly newsletter." },
+  { id: "3", name: "Hira Malik", email: "hira.malik@example.com", role: "viewer", status: "pending", department: "Design", city: "Islamabad", joinedAt: "2026-07-21", lastActive: "2026-11-20", bio: "Waiting for approval to access the design library." },
+  { id: "4", name: "Usman Tariq", email: "usman.tariq@example.com", role: "editor", status: "suspended", department: "Support", city: "Faisalabad", joinedAt: "2026-08-04", lastActive: "2026-10-02", bio: "Account paused while a security review is completed." },
+  { id: "5", name: "Zainab Iqbal", email: "zainab.iqbal@example.com", role: "admin", status: "active", department: "Engineering", city: "Multan", joinedAt: "2026-08-19", lastActive: "2026-11-27", bio: "Maintains the data pipeline and the reporting tools." },
+  { id: "6", name: "Hamza Sheikh", email: "hamza.sheikh@example.com", role: "viewer", status: "active", department: "Sales", city: "Rawalpindi", joinedAt: "2026-09-02", lastActive: "2026-11-24", bio: "Reads the weekly reports and shares them with clients." },
+  { id: "7", name: "Mariam Javed", email: "mariam.javed@example.com", role: "editor", status: "active", department: "Design", city: "Lahore", joinedAt: "2026-09-15", lastActive: "2026-11-26", bio: "Owns the component library and the brand guidelines." },
+  { id: "8", name: "Danish Qureshi", email: "danish.qureshi@example.com", role: "viewer", status: "pending", department: "Finance", city: "Peshawar", joinedAt: "2026-10-06", lastActive: "2026-11-19", bio: "Requested read access to the monthly budget summary." },
+  { id: "9", name: "Sana Farooq", email: "sana.farooq@example.com", role: "editor", status: "active", department: "Marketing", city: "Karachi", joinedAt: "2026-10-20", lastActive: "2026-11-27", bio: "Writes product copy and coordinates the launch calendar." },
+  { id: "10", name: "Omar Siddiqui", email: "omar.siddiqui@example.com", role: "viewer", status: "active", department: "Support", city: "Quetta", joinedAt: "2026-11-03", lastActive: "2026-11-23", bio: "Handles customer tickets and escalates account issues." },
+  { id: "11", name: "Fatima Raza", email: "fatima.raza@example.com", role: "admin", status: "active", department: "Operations", city: "Islamabad", joinedAt: "2026-11-12", lastActive: "2026-11-26", bio: "Coordinates onboarding for new team members." },
+  { id: "12", name: "Ali Haider", email: "ali.haider@example.com", role: "viewer", status: "pending", department: "Sales", city: "Lahore", joinedAt: "2026-11-18", lastActive: "2026-11-18", bio: "Just joined and waiting for the account to be approved." },
+];
